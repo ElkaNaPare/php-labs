@@ -1,16 +1,11 @@
 <?php
-// Установка локали и выбор значений даты
 setlocale(LC_ALL, "russian");
 $day = strftime('%d');
 $mon = iconv('windows-1251', 'UTF-8', strftime('%B'));
 $year = strftime('%Y');
 
-/*
-* Получаем текущий час в виде строки от 00 до 23
-* и приводим строку к целому числу от 0 до 23
-*/
 $hour = (int) strftime('%H');
-$welcome = ''; // Инициализируем переменную для приветствия
+$welcome = '';
 
 if ($hour >= 0 && $hour < 6) {
   $welcome = 'Доброй ночи';
@@ -23,7 +18,7 @@ if ($hour >= 0 && $hour < 6) {
 } else {
   $welcome = 'Доброй ночи';
 }
-// Инициализация массива
+
 $leftMenu = [
   ['link' => 'Домой', 'href' => 'index.php'],
   ['link' => 'О нас', 'href' => 'about.php'],
